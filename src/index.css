@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply text-gray-800 bg-white;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 px-6;
+  }
+  .container-max {
+    @apply max-w-6xl mx-auto;
+  }
+  .section-label {
+    @apply text-xs font-semibold tracking-widest uppercase text-blue-600 mb-2;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-extrabold text-gray-900 mb-4;
+  }
+  .section-sub {
+    @apply text-gray-500 mb-12 text-base;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-[#0A66C2] text-white px-6 py-3 rounded-lg font-semibold text-sm hover:bg-[#0854a8] transition-all duration-200;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-[#0A66C2] text-[#0A66C2] px-6 py-3 rounded-lg font-semibold text-sm hover:bg-[#EAF4FF] transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 border border-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold text-sm hover:bg-gray-50 transition-all duration-200;
+  }
+  .card {
+    @apply bg-white border border-gray-200 rounded-xl p-6;
+  }
+  .tag {
+    @apply bg-[#EAF4FF] text-[#0A66C2] px-3 py-1 rounded-full text-xs font-medium;
+  }
+  .tag-tech {
+    @apply bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-xs font-medium;
+  }
+}
