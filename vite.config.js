@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/4th_RESUME/',
+  base: process.env.GITHUB_ACTIONS ? '/4th_RESUME/' : '/',
 })
