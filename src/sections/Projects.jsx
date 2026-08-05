@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { FiGithub, FiExternalLink } from 'react-icons/fi'
 import { projects } from '../data/resume'
 
-const allTech = ['All', 'React', 'Python', 'Spring Boot', 'Node.js', 'PostgreSQL']
+const allTech = ['All', 'React', 'Python', 'Spring Boot', 'Node.js', 'PostgreSQL', 'ServiceNow']
 
 export default function Projects() {
   const [filter, setFilter] = useState('All')

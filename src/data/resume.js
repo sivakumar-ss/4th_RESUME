@@ -77,6 +77,25 @@ export const projects = [
     github: 'https://github.com/sivakumar-ss',
     color: 'from-[#0F766E] to-[#14B8A6]',
   },
+  {
+    title: 'ServiceNow Leave Management System',
+    description:
+      'Designed and implemented a Leave Management System in ServiceNow with a focus on automation, security, and a better user experience.',
+    features: ['Client Scripts', 'Business Rules', 'UI Policies', 'Workflows', 'ACLs', 'Custom Navigation Menus'],
+    tech: ['ServiceNow', 'JavaScript'],
+    github: 'https://github.com/sivakumar-ss',
+    highlight: 'Enterprise Workflow Automation',
+    color: 'from-[#047857] to-[#10B981]',
+  },
+  {
+    title: 'ServiceNow Weather Application',
+    description:
+      'Developed a Weather Application in ServiceNow by integrating a third-party Weather API to fetch and dynamically display real-time weather information.',
+    features: ['Script Includes', 'UI Actions', 'REST API Integration', 'Server-side Scripting'],
+    tech: ['ServiceNow', 'REST API', 'JavaScript'],
+    github: 'https://github.com/sivakumar-ss',
+    color: 'from-[#D97706] to-[#F59E0B]',
+  },
 ]
 
 export const experience = [
@@ -143,7 +162,7 @@ export const achievements = [
 ]
 
 export const stats = [
-  { label: 'Projects Built', value: '4+' },
+  { label: 'Projects Built', value: '6+' },
   { label: 'Certifications', value: '6' },
   { label: 'Technologies', value: '20+' },
   { label: 'CGPA', value: '8.0' },
