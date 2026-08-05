@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import Magnetic from './Magnetic'
+
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -32,11 +32,9 @@ export default function Navbar() {
       className="sticky top-0 z-[100] bg-white/80 backdrop-blur-xl border-b border-gray-100 flex items-center transition-colors"
     >
       <div className="max-w-6xl mx-auto w-full px-6 flex items-center justify-between">
-        <Magnetic>
-          <Link to="/" className="font-extrabold text-[#0A66C2] text-lg tracking-tight hover:scale-105 transition-transform inline-block">
-            Siva<span className="text-gray-900">Kumar</span>
-          </Link>
-        </Magnetic>
+        <Link to="/" className="font-extrabold text-[#0A66C2] text-lg tracking-tight hover:scale-105 transition-transform inline-block">
+          Siva<span className="text-gray-900">Kumar</span>
+        </Link>
 
         {/* Desktop Links */}
         <ul className="hidden md:flex gap-2 list-none items-center relative">

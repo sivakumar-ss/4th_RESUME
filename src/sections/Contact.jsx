@@ -4,7 +4,6 @@ import emailjs from 'emailjs-com'
 import confetti from 'canvas-confetti'
 import { FiMail, FiPhone, FiLinkedin, FiGithub, FiMapPin, FiSend } from 'react-icons/fi'
 import { profile } from '../data/resume'
-import Magnetic from '../components/Magnetic'
 
 const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID'
 const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID'
@@ -52,6 +51,48 @@ function InputField({ label, name, type, required, placeholder, isTextarea }) {
   )
 }
 
+function PaperPlaneToy() {
+  const controls = useAnimation()
+  
+  useEffect(() => {
+    controls.start({
+      x: [0, 300, 600, 300, 0, -300, -600, -300, 0],
+      y: [0, -150, 0, 150, 0, -150, 0, 150, 0],
+      rotate: [0, 30, 90, 150, 180, 210, 270, 330, 360],
+      transition: { repeat: Infinity, duration: 30, ease: 'linear' }
+    })
+  }, [controls])
+  
+  const handleClick = async () => {
+    controls.stop()
+    await controls.start({
+      x: window.innerWidth,
+      y: -window.innerHeight,
+      scale: 1.5,
+      transition: { duration: 1.5, ease: 'easeIn' }
+    })
+    controls.set({ x: -500, y: 200, scale: 1 })
+    controls.start({
+      x: [0, 300, 600, 300, 0, -300, -600, -300, 0],
+      y: [0, -150, 0, 150, 0, -150, 0, 150, 0],
+      rotate: [0, 30, 90, 150, 180, 210, 270, 330, 360],
+      transition: { repeat: Infinity, duration: 30, ease: 'linear' }
+    })
+  }
+
+  return (
+    <motion.div
+      animate={controls}
+      onClick={handleClick}
+      whileHover={{ scale: 1.2 }}
+      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[5] text-[#0A66C2] opacity-20 hover:opacity-100 cursor-pointer drop-shadow-lg hidden md:block"
+      title="Catch me!"
+    >
+      <FiSend size={80} />
+    </motion.div>
+  )
+}
+
 export default function Contact() {
   const formRef = useRef(null)
   const [status, setStatus] = useState(null)
@@ -94,6 +135,8 @@ export default function Contact() {
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-50/50 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3 pointer-events-none" />
       
+      <PaperPlaneToy />
+
       <div className="container-max relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -104,11 +147,11 @@ export default function Contact() {
           <div className="section-label">Get In Touch</div>
           <div className="section-title flex items-center gap-4">
             Contact
-            {/* Floating Paper Airplane */}
+            {/* Inline Airplane */}
             <motion.div 
               animate={planeControls}
               whileHover={{ y: -5, rotate: -15, scale: 1.1 }}
-              className="text-[#0A66C2] cursor-pointer inline-block"
+              className="text-[#0A66C2] inline-block"
             >
               <FiSend size={32} />
             </motion.div>
@@ -137,11 +180,11 @@ export default function Contact() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
                 >
-                  <Magnetic>
+                  <div>
                     <div className="w-12 h-12 bg-white border border-gray-100 shadow-sm rounded-xl flex items-center justify-center text-[#0A66C2] flex-shrink-0 group-hover:bg-[#0A66C2] group-hover:text-white transition-colors duration-300 cursor-pointer">
                       {icon}
                     </div>
-                  </Magnetic>
+                  </div>
                   <div>
                     <div className="text-xs font-bold tracking-widest text-gray-400 mb-1 uppercase">{label}</div>
                     {href ? (
@@ -175,7 +218,7 @@ export default function Contact() {
             <InputField label="Subject" name="subject" type="text" required placeholder="Internship / Collaboration" />
             <InputField label="Message" name="message" required placeholder="Hi Siva, I'd like to discuss..." isTextarea />
 
-            <Magnetic>
+            <div>
               <button
                 type="submit"
                 disabled={status === 'sending'}
@@ -185,7 +228,7 @@ export default function Contact() {
                 <span className="relative z-10">{status === 'sending' ? 'Sending...' : 'Send Message'}</span>
                 {status !== 'sending' && <FiSend className="relative z-10 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
               </button>
-            </Magnetic>
+            </div>
 
             <div className="h-6 mt-2 text-center">
               {status === 'sent' && (

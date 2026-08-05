@@ -118,6 +118,36 @@ function ProjectCard({ proj, i }) {
   )
 }
 
+function LaptopMascot() {
+  return (
+    <div className="absolute top-10 right-10 z-0 hidden lg:block" title="Ready to code!">
+      <motion.div 
+        className="relative group cursor-pointer drop-shadow-xl"
+        whileHover={{ scale: 1.1, rotate: -5 }}
+        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+      >
+        {/* Screen */}
+        <div className="w-32 h-20 bg-gray-900 rounded-t-lg border-[6px] border-gray-800 relative overflow-hidden transition-all duration-500 group-hover:bg-blue-950 group-hover:border-gray-700 group-hover:shadow-[0_0_30px_rgba(59,130,246,0.6)]">
+          <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent pointer-events-none" />
+          {/* Animated Code lines */}
+          <div className="absolute top-3 left-3 flex flex-col gap-1.5 opacity-20 group-hover:opacity-100 transition-opacity duration-300">
+            <motion.div className="w-16 h-1.5 bg-green-400 rounded" animate={{ width: ['4rem', '5rem', '4rem'] }} transition={{ repeat: Infinity, duration: 2 }} />
+            <motion.div className="w-10 h-1.5 bg-blue-400 rounded" animate={{ width: ['2.5rem', '4rem', '2.5rem'] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.2 }} />
+            <motion.div className="w-20 h-1.5 bg-yellow-400 rounded" animate={{ width: ['5rem', '3rem', '5rem'] }} transition={{ repeat: Infinity, duration: 2.5, delay: 0.1 }} />
+            <motion.div className="w-12 h-1.5 bg-pink-400 rounded" animate={{ width: ['3rem', '4.5rem', '3rem'] }} transition={{ repeat: Infinity, duration: 1.8, delay: 0.3 }} />
+          </div>
+        </div>
+        {/* Base / Keyboard area */}
+        <div className="w-40 h-3 bg-gray-400 rounded-b-xl -ml-4 relative border-t border-gray-500 shadow-xl transition-colors duration-300 group-hover:bg-gray-300">
+          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-8 h-1 bg-gray-500 rounded-b-md" />
+          {/* Glowing Keyboard */}
+          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-28 h-2 bg-transparent blur-md transition-all duration-300 group-hover:bg-cyan-400/80" />
+        </div>
+      </motion.div>
+    </div>
+  )
+}
+
 export default function Projects() {
   const [filter, setFilter] = useState('All')
 
@@ -128,6 +158,8 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section-padding bg-gray-50/50 relative overflow-hidden">
+      <LaptopMascot />
+      
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
       

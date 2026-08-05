@@ -1,11 +1,64 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }
 
+function CoffeeCup() {
+  const [aroma, setAroma] = useState([])
+
+  const handleClick = () => {
+    const id = Date.now()
+    setAroma(prev => [...prev, id])
+    setTimeout(() => {
+      setAroma(prev => prev.filter(a => a !== id))
+    }, 2000)
+  }
+
+  return (
+    <div className="absolute top-4 right-4 md:right-10 md:top-10 z-10 cursor-pointer" onClick={handleClick} title="Grab a coffee!">
+      <motion.div 
+        className="relative text-5xl drop-shadow-xl select-none"
+        whileHover={{ scale: 1.1, rotate: 5 }}
+      >
+        ☕
+        {/* Steam */}
+        <motion.div 
+          className="absolute -top-4 left-4 w-1 h-5 bg-gray-300 rounded-full blur-[1px]"
+          animate={{ y: [0, -10, -20], opacity: [0, 0.8, 0], scaleY: [1, 1.5, 1], rotate: [0, 10, 20] }}
+          transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
+        />
+        <motion.div 
+          className="absolute -top-3 left-7 w-1.5 h-4 bg-gray-300 rounded-full blur-[1px]"
+          animate={{ y: [0, -15, -25], opacity: [0, 0.6, 0], scaleY: [1, 1.2, 1], rotate: [0, -10, -20] }}
+          transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut', delay: 0.5 }}
+        />
+        
+        {/* Click Aroma particles */}
+        <AnimatePresence>
+          {aroma.map((id) => (
+            <motion.div
+              key={id}
+              initial={{ opacity: 1, y: 0, scale: 0.5, x: 0 }}
+              animate={{ opacity: 0, y: -60, scale: 1.5, x: (Math.random() - 0.5) * 40 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.5, ease: 'easeOut' }}
+              className="absolute top-0 left-4 text-2xl"
+            >
+              🤎
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+    </div>
+  )
+}
+
 export default function About() {
   return (
-    <section id="about" className="section-padding bg-gray-50">
-      <div className="container-max">
+    <section id="about" className="section-padding bg-gray-50 relative overflow-hidden">
+      <CoffeeCup />
+      
+      <div className="container-max relative z-20">
         <div className="section-label">Who I Am</div>
         <div className="section-title">About Me</div>
 
