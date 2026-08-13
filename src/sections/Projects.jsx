@@ -40,7 +40,7 @@ function ProjectCard({ proj, i }) {
         <div 
           ref={cardRef}
           onMouseMove={handleMouseMove}
-          className="relative h-full bg-white/70 backdrop-blur-xl border border-gray-200 rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-blue-200/50 transition-shadow duration-500 flex flex-col group"
+          className="relative h-full bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-blue-200/50 dark:hover:shadow-blue-900/20 transition-shadow duration-500 flex flex-col group"
         >
           {/* Border Glow */}
           <div 
@@ -74,7 +74,7 @@ function ProjectCard({ proj, i }) {
                   whileInView={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.2 + idx * 0.05 }}
                   viewport={{ once: true }}
-                  className="text-xs text-gray-600 bg-gray-50/80 border border-gray-200 px-2.5 py-1 rounded-md shadow-sm"
+                  className="text-xs text-gray-600 dark:text-gray-300 bg-gray-50/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 px-2.5 py-1 rounded-md shadow-sm"
                 >
                   {f}
                 </motion.span>
@@ -89,7 +89,7 @@ function ProjectCard({ proj, i }) {
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.4 + idx * 0.05 }}
                   viewport={{ once: true }}
-                  className="tag-tech shadow-sm"
+                  className="tag-tech dark:bg-blue-900/30 dark:text-blue-300 shadow-sm"
                 >
                   {t}
                 </motion.span>
@@ -101,7 +101,7 @@ function ProjectCard({ proj, i }) {
                 href={proj.github}
                 target="_blank"
                 rel="noreferrer"
-                className="absolute left-0 bottom-0 inline-flex items-center gap-1.5 text-[#0A66C2] text-sm font-bold hover:text-[#0854a8]"
+                className="absolute left-0 bottom-0 inline-flex items-center gap-1.5 text-[#0A66C2] dark:text-blue-400 text-sm font-bold hover:text-[#0854a8] dark:hover:text-blue-300"
                 initial={{ y: 20, opacity: 0 }}
                 whileHover={{ x: 5 }}
                 whileInView={{ y: 0, opacity: 1 }}
@@ -128,10 +128,10 @@ export default function Projects() {
       : projects.filter((p) => p.tech.some((t) => t.toLowerCase().includes(filter.toLowerCase())))
 
   return (
-    <section id="projects" className="section-padding bg-gray-50/50 relative overflow-hidden">
+    <section id="projects" className="section-padding bg-gray-50/50 dark:bg-gray-950 relative overflow-hidden transition-colors">
       
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100/40 dark:bg-blue-900/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
       
       <div className="container-max relative z-10">
         <motion.div
@@ -157,8 +157,8 @@ export default function Projects() {
               onClick={() => setFilter(t)}
               className={`px-5 py-2 rounded-full text-sm font-bold transition-all duration-300 shadow-sm ${
                 filter === t
-                  ? 'bg-[#0A66C2] text-white shadow-blue-200'
-                  : 'bg-white border border-gray-200 text-gray-600 hover:bg-[#EAF4FF] hover:text-[#0A66C2] hover:border-blue-200 hover:shadow-md'
+                  ? 'bg-[#0A66C2] text-white shadow-blue-200 dark:shadow-blue-900'
+                  : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-[#EAF4FF] dark:hover:bg-blue-900/30 hover:text-[#0A66C2] dark:hover:text-blue-300 hover:border-blue-200 dark:hover:border-blue-800 hover:shadow-md'
               }`}
             >
               {t}

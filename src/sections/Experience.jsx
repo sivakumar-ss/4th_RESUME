@@ -13,7 +13,7 @@ export default function Experience() {
   const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"])
 
   return (
-    <section id="experience" className="section-padding bg-gray-50/50 relative overflow-hidden">
+    <section id="experience" className="section-padding bg-gray-50/50 dark:bg-gray-950 relative overflow-hidden transition-colors">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none" />
       
       <div className="container-max relative z-10" ref={containerRef}>
@@ -30,7 +30,7 @@ export default function Experience() {
         <div className="flex flex-col gap-0 relative">
           
           {/* Animated Background Line */}
-          <div className="hidden md:block absolute left-[165px] top-7 bottom-10 w-0.5 bg-gray-200" />
+          <div className="hidden md:block absolute left-[165px] top-7 bottom-10 w-0.5 bg-gray-200 dark:bg-gray-800" />
           
           {/* Glowing Animated Line */}
           <motion.div 
@@ -52,7 +52,7 @@ export default function Experience() {
 
               {/* Glowing Dot */}
               <motion.div 
-                className="hidden md:block absolute left-[159px] top-[22px] w-3.5 h-3.5 bg-white border-2 border-[#0A66C2] rounded-full z-10 shadow-[0_0_15px_rgba(10,102,194,0.6)]"
+                className="hidden md:block absolute left-[159px] top-[22px] w-3.5 h-3.5 bg-white dark:bg-gray-900 border-2 border-[#0A66C2] rounded-full z-10 shadow-[0_0_15px_rgba(10,102,194,0.6)]"
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -66,20 +66,20 @@ export default function Experience() {
                 whileHover={{ x: 10 }}
                 transition={{ type: 'spring', stiffness: 300 }}
               >
-                <div className="bg-white/80 backdrop-blur-md border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-300">
-                  <h3 className="text-lg font-extrabold text-gray-900 mb-1">{exp.role}</h3>
+                <div className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-100 dark:border-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:shadow-blue-100/50 dark:hover:shadow-blue-900/20 transition-all duration-300">
+                  <h3 className="text-lg font-extrabold text-gray-900 dark:text-white mb-1">{exp.role}</h3>
                   <div className="text-[#0A66C2] text-sm font-bold mb-3">
                     {exp.company} · {exp.location}
                   </div>
                   <div className="text-xs text-gray-400 mb-4 md:hidden font-bold tracking-wide uppercase">{exp.duration}</div>
                   <ul className="list-disc list-inside space-y-2">
                     {exp.responsibilities.map((r, j) => (
-                      <li key={j} className="text-gray-600 text-sm leading-relaxed">{r}</li>
+                      <li key={j} className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{r}</li>
                     ))}
                   </ul>
                   <div className="flex flex-wrap gap-2 mt-5">
                     {exp.tech.map((t) => (
-                      <span key={t} className="tag-tech shadow-sm">{t}</span>
+                      <span key={t} className="tag-tech dark:bg-blue-900/30 dark:text-blue-300 shadow-sm">{t}</span>
                     ))}
                   </div>
                 </div>
