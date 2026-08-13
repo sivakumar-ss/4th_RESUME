@@ -3,9 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    scroll-behavior: smooth;
-  }
+
   body {
     font-family: 'Inter', system-ui, sans-serif;
     @apply text-gray-800 bg-white;

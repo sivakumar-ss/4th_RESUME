@@ -1,6 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { ReactLenis } from '@studio-freight/react-lenis'
 import { AnimatePresence } from 'framer-motion'
 import LoadingScreen from './components/LoadingScreen'
 
@@ -25,7 +24,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
 
   return (
-    <ReactLenis root options={{ lerp: 0.05, smoothWheel: true }}>
+    <>
       <AnimatePresence mode="wait">
         {loading && <LoadingScreen key="loading" onComplete={() => setLoading(false)} />}
       </AnimatePresence>
@@ -47,6 +46,6 @@ export default function App() {
           <Footer />
         </>
       )}
-    </ReactLenis>
+    </>
   )
 }
