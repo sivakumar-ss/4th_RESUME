@@ -3,11 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FiPhone, FiMail, FiInstagram, FiLinkedin, FiGithub, FiMessageSquare } from 'react-icons/fi'
 
 const contactLinks = [
-  { icon: <FiPhone size={18} />, label: 'Call', value: '+91 7799666552', href: 'tel:+917799666552', color: 'bg-green-500' },
-  { icon: <FiMail size={18} />, label: 'Mail', value: 'Thekarthek@gmail.com', href: 'mailto:Thekarthek@gmail.com', color: 'bg-red-500' },
-  { icon: <FiInstagram size={18} />, label: 'Instagram', value: '@thekarthek', href: 'https://www.instagram.com/thekarthek', color: 'bg-pink-500' },
-  { icon: <FiLinkedin size={18} />, label: 'LinkedIn', value: 'thekarthek', href: 'https://www.linkedin.com/in/thekarthek', color: 'bg-blue-600' },
-  { icon: <FiGithub size={18} />, label: 'GitHub', value: 'thekarthek', href: 'https://github.com/thekarthek', color: 'bg-gray-800 dark:bg-gray-700' }
+  { icon: <FiPhone size={18} />, label: 'Call', value: '+91 7013063689', href: 'tel:+917013063689', color: 'bg-green-500' },
+  { icon: <FiMail size={18} />, label: 'Mail', value: 'ssthekumar@gmail.com', href: 'mailto:ssthekumar@gmail.com', color: 'bg-red-500' },
+  { icon: <FiLinkedin size={18} />, label: 'LinkedIn', value: 'siva-kumar', href: 'https://linkedin.com/in/siva-kumar', color: 'bg-blue-600' },
+  { icon: <FiGithub size={18} />, label: 'GitHub', value: 'sivakumar-ss', href: 'https://github.com/sivakumar-ss', color: 'bg-gray-800 dark:bg-gray-700' }
 ]
 
 export default function ContactWidget() {
