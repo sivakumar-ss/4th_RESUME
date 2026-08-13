@@ -1,7 +1,6 @@
-import { useState, useRef } from 'react'
-import { motion, useAnimation } from 'framer-motion'
+import { motion } from 'framer-motion'
 import emailjs from 'emailjs-com'
-import confetti from 'canvas-confetti'
+
 import { FiMail, FiPhone, FiLinkedin, FiGithub, FiMapPin, FiSend } from 'react-icons/fi'
 import { profile } from '../data/resume'
 
@@ -51,82 +50,22 @@ function InputField({ label, name, type, required, placeholder, isTextarea }) {
   )
 }
 
-function PaperPlaneToy() {
-  const controls = useAnimation()
-  
-  useEffect(() => {
-    controls.start({
-      x: [0, 300, 600, 300, 0, -300, -600, -300, 0],
-      y: [0, -150, 0, 150, 0, -150, 0, 150, 0],
-      rotate: [0, 30, 90, 150, 180, 210, 270, 330, 360],
-      transition: { repeat: Infinity, duration: 30, ease: 'linear' }
-    })
-  }, [controls])
-  
-  const handleClick = async () => {
-    controls.stop()
-    await controls.start({
-      x: window.innerWidth,
-      y: -window.innerHeight,
-      scale: 1.5,
-      transition: { duration: 1.5, ease: 'easeIn' }
-    })
-    controls.set({ x: -500, y: 200, scale: 1 })
-    controls.start({
-      x: [0, 300, 600, 300, 0, -300, -600, -300, 0],
-      y: [0, -150, 0, 150, 0, -150, 0, 150, 0],
-      rotate: [0, 30, 90, 150, 180, 210, 270, 330, 360],
-      transition: { repeat: Infinity, duration: 30, ease: 'linear' }
-    })
-  }
-
-  return (
-    <motion.div
-      animate={controls}
-      onClick={handleClick}
-      whileHover={{ scale: 1.2 }}
-      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[5] text-[#0A66C2] opacity-20 hover:opacity-100 cursor-pointer drop-shadow-lg hidden md:block"
-      title="Catch me!"
-    >
-      <FiSend size={80} />
-    </motion.div>
-  )
-}
 
 export default function Contact() {
   const formRef = useRef(null)
   const [status, setStatus] = useState(null)
-  const planeControls = useAnimation()
-
   const handleSubmit = (e) => {
     e.preventDefault()
     setStatus('sending')
-    
-    // Animate plane taking off
-    planeControls.start({
-      x: [0, 50, 100, 300],
-      y: [0, -20, -50, -200],
-      opacity: [1, 1, 0, 0],
-      rotate: [0, 15, 45, 45],
-      transition: { duration: 1, ease: 'easeIn' }
-    })
 
     emailjs
       .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, EMAILJS_PUBLIC_KEY)
       .then(() => {
         setStatus('sent')
         formRef.current.reset()
-        confetti({
-          particleCount: 150,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#0A66C2', '#2563EB', '#60A5FA', '#3B82F6']
-        })
-        setTimeout(() => planeControls.set({ x: 0, y: 0, opacity: 1, rotate: 0 }), 2000)
       })
       .catch(() => {
         setStatus('error')
-        planeControls.set({ x: 0, y: 0, opacity: 1, rotate: 0 })
       })
   }
 
@@ -134,8 +73,6 @@ export default function Contact() {
     <section id="contact" className="section-padding bg-gradient-to-b from-[#F8FAFC] to-white relative overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-50/50 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3 pointer-events-none" />
-      
-      <PaperPlaneToy />
 
       <div className="container-max relative z-10">
         <motion.div
@@ -147,14 +84,9 @@ export default function Contact() {
           <div className="section-label">Get In Touch</div>
           <div className="section-title flex items-center gap-4">
             Contact
-            {/* Inline Airplane */}
-            <motion.div 
-              animate={planeControls}
-              whileHover={{ y: -5, rotate: -15, scale: 1.1 }}
-              className="text-[#0A66C2] inline-block"
-            >
+            <div className="text-[#0A66C2] inline-block">
               <FiSend size={32} />
-            </motion.div>
+            </div>
           </div>
           <p className="section-sub">Open to internships, full-time roles, freelance projects, and collaboration.</p>
         </motion.div>

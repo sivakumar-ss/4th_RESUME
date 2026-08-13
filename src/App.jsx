@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { ReactLenis } from '@studio-freight/react-lenis'
 import { AnimatePresence } from 'framer-motion'
 import LoadingScreen from './components/LoadingScreen'
-import Toys from './components/Toys'
+
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
@@ -32,7 +32,6 @@ export default function App() {
       
       {!loading && (
         <>
-          <Toys />
           <ScrollToTop />
           <Navbar />
           <main>

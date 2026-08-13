@@ -1,40 +1,10 @@
-import { useState, useEffect } from 'react'
-import { motion, useAnimation } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { FiLinkedin, FiGithub, FiMail } from 'react-icons/fi'
 import { profile, stats } from '../data/resume'
 import { useTypingEffect } from '../hooks/useTypingEffect'
 
 export default function Hero() {
   const typed = useTypingEffect(profile.taglines)
-  
-  // Mini Rocket Toy
-  const [rocketLaunching, setRocketLaunching] = useState(false)
-  const rocketControls = useAnimation()
-  
-  useEffect(() => {
-    if (!rocketLaunching) {
-      rocketControls.start({ y: [0, -15, 0], transition: { repeat: Infinity, duration: 3, ease: 'easeInOut' } })
-    }
-  }, [rocketLaunching, rocketControls])
-
-  const handleRocketClick = async () => {
-    if (rocketLaunching) return
-    setRocketLaunching(true)
-    
-    // Blast off
-    await rocketControls.start({ y: -1000, x: 200, scale: 1.5, transition: { duration: 1.5, ease: 'easeIn' } })
-    
-    // Hide and reset
-    rocketControls.set({ opacity: 0, y: 50, x: 0, scale: 1 })
-    
-    // Wait for respawn
-    await new Promise(resolve => setTimeout(resolve, 3000))
-    
-    // Respawn
-    await rocketControls.start({ opacity: 1, y: 0, transition: { duration: 1 } })
-    
-    setRocketLaunching(false)
-  }
 
   return (
     <section id="home" className="relative bg-[#F0F7FF] border-b border-gray-200 py-24 px-6 overflow-hidden">
@@ -109,37 +79,8 @@ export default function Hero() {
           <div className="absolute inset-0 rounded-full border-2 border-white/20 blur-sm" />
           
           <div style={{ transform: 'translateZ(30px)' }}>SK</div>
-
-          {/* Floating Planets */}
-          <motion.div 
-            className="absolute top-[-10px] left-[-20px] text-3xl drop-shadow-xl select-none pointer-events-none"
-            style={{ transform: 'translateZ(50px)' }}
-            animate={{ rotate: 360, x: [0, 10, 0], y: [0, 15, 0] }}
-            transition={{ rotate: { repeat: Infinity, duration: 20, ease: "linear" }, x: { repeat: Infinity, duration: 4, ease: "easeInOut" }, y: { repeat: Infinity, duration: 5, ease: "easeInOut" } }}
-          >
-            🪐
-          </motion.div>
-          <motion.div 
-            className="absolute bottom-[-5px] right-[-30px] text-4xl drop-shadow-xl select-none pointer-events-none"
-            style={{ transform: 'translateZ(80px)' }}
-            animate={{ rotate: -360, x: [0, -15, 0], y: [0, -10, 0] }}
-            transition={{ rotate: { repeat: Infinity, duration: 25, ease: "linear" }, x: { repeat: Infinity, duration: 5, ease: "easeInOut" }, y: { repeat: Infinity, duration: 6, ease: "easeInOut" } }}
-          >
-            🌍
-          </motion.div>
         </motion.div>
       </div>
-
-      {/* Mini Rocket Toy */}
-      <motion.div
-        className="absolute bottom-16 right-12 md:right-[30%] z-[100] cursor-pointer text-5xl select-none drop-shadow-2xl hidden sm:block"
-        animate={rocketControls}
-        whileHover={{ scale: 1.2, rotate: 15 }}
-        onClick={handleRocketClick}
-        title="Ready for launch!"
-      >
-        🚀
-      </motion.div>
     </section>
   )
 }
